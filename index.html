@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نبراس العلم - مكتبة رقمية وقفية | صدقة جارية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============================
+           المتغيرات العامة والألوان
+        ============================ */
+        :root {
+            --primary: #0d7c5f;
+            --primary-light: #10a37f;
+            --primary-dark: #095e48;
+            --gold: #c9a84c;
+            --gold-light: #f0d98d;
+            --gold-dark: #a68a3e;
+            --bg-cream: #faf8f4;
+            --bg-white: #ffffff;
+            --text-dark: #1a1a2e;
+            --text-body: #4a4a5a;
+            --text-light: #7a7a8a;
+            --border: #e8e4dc;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+            --shadow-gold: 0 8px 30px rgba(201,168,76,0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ============================
+           إعادة الضبط والأساسيات
+        ============================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        ::selection {
+            background: var(--gold-light);
+            color: var(--text-dark);
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* ============================
+           الأنيميشن والتأثيرات
+        ============================ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(13,124,95,0.3); }
+            50% { box-shadow: 0 0 0 15px rgba(13,124,95,0); }
+        }
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================
+           شريط الإعلان العلوي
+        ============================ */
+        .top-bar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .top-bar i {
+            color: var(--gold-light);
+            margin-left: 6px;
+        }
+
+        /* ============================
+           شريط التنقل (Navbar)
+        ============================ */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(13,124,95,0.25);
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+        .logo-text span {
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-body);
+            position: relative;
+            padding-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 20px rgba(13,124,95,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(13,124,95,0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: white;
+            box-shadow: var(--shadow-gold);
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(201,168,76,0.3);
+        }
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        .search-icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: transparent;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .search-icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(13,124,95,0.05);
+        }
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        /* ============================
+           القسم الرئيسي (Hero)
+        ============================ */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(160deg, #f0f9f4 0%, var(--bg-cream) 40%, #fdf6e3 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -30%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(13,124,95,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content {
+            animation: fadeInUp 1s ease;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(13,124,95,0.08);
+            border: 1px solid rgba(13,124,95,0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+        .hero-badge i {
+            color: var(--gold);
+        }
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+            margin-bottom: 24px;
+        }
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            right: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(201,168,76,0.2);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            line-height: 2;
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: scaleIn 1s ease 0.3s both;
+        }
+        .hero-card-stack {
+            position: relative;
+            width: 380px;
+            height: 480px;
+        }
+        .hero-book-card {
+            position: absolute;
+            width: 280px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .hero-book-card:nth-child(1) {
+            top: 0;
+            right: 0;
+            z-index: 3;
+            animation: float 5s ease-in-out infinite;
+        }
+        .hero-book-card:nth-child(2) {
+            top: 60px;
+            right: 80px;
+            z-index: 2;
+            transform: rotate(-4deg);
+            opacity: 0.85;
+            animation: float 7s ease-in-out infinite reverse;
+        }
+        .hero-book-card:nth-child(3) {
+            top: 120px;
+            right: 20px;
+            z-index: 1;
+            transform: rotate(3deg);
+            opacity: 0.65;
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-book-cover {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .hero-book-info {
+            padding: 20px;
+        }
+        .hero-book-info h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .hero-book-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .floating-ornament {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.12;
+            animation: rotate-slow 30s linear infinite;
+        }
+        .floating-ornament:nth-child(4) { top: 10px; left: 10px; }
+        .floating-ornament:nth-child(5) { bottom: 30px; right: 30px; animation-direction: reverse; }
+
+        /* ============================
+           قسم المزايا (Features)
+        ============================ */
+        .features {
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .feature-card {
+            background: var(--bg-cream);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: right;
+        }
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            background: white;
+        }
+        .feature-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 24px;
+            transition: var(--transition);
+        }
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .feature-card p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.9;
+        }
+
+        /* ============================
+           قسم الكتب (Books)
+        ============================ */
+        .books-section {
+            background: var(--bg-cream);
+        }
+        .books-filter {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: white;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-body);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+        .book-card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        .book-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--gold);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            z-index: 5;
+        }
+        .book-cover {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .book-cover i {
+            font-size: 5rem;
+            transition: var(--transition);
+        }
+        .book-card:hover .book-cover i {
+            transform: scale(1.15) rotate(5deg);
+        }
+        .book-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13,124,95,0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            opacity: 0;
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+        }
+        .book-card:hover .book-overlay {
+            opacity: 1;
+        }
+        .book-overlay .btn {
+            font-size: 0.85rem;
+            padding: 10px 24px;
+        }
+        .book-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .book-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            width: fit-content;
+            margin-bottom: 12px;
+        }
+        .book-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .book-author {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+        .book-author i {
+            margin-left: 4px;
+            color: var(--gold);
+        }
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .book-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .book-rating i {
+            color: var(--gold);
+            font-size: 0.75rem;
+        }
+
+        /* ============================
+           قسم الآية (Verse Banner)
+        ============================ */
+        .verse-banner {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .verse-banner::before,
+        .verse-banner::after {
+            content: '﴿';
+            position: absolute;
+            font-family: 'Amiri', serif;
+            font-size: 15rem;
+            opacity: 0.04;
+            color: white;
+        }
+        .verse-banner::before { top: -40px; right: 5%; }
+        .verse-banner::after { content: '﴾'; bottom: -60px; left: 5%; }
+        .verse-text {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            line-height: 2;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .verse-source {
+            font-size: 1rem;
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        /* ============================
+           قسم الإحصائيات (Stats)
+        ============================ */
+        .stats-section {
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: var(--radius);
+            background: var(--bg-cream);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.4rem;
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* ============================
+           قسم كيف تساهم (CTA)
+        ============================ */
+        .cta-section {
+            background: var(--bg-cream);
+        }
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .cta-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 44px 32px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+        }
+        .cta-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .cta-step {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            margin: 0 auto 20px;
+        }
+        .cta-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .cta-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.9;
+        }
+
+        /* ============================
+           قسم النشرة البريدية
+        ============================ */
+        .newsletter {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(201,168,76,0.1), transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+        .newsletter h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        .newsletter p {
+            font-size: 1.05rem;
+            opacity: 0.7;
+            margin-bottom: 36px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .newsletter-form input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .newsletter-form input:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* ============================
+           التذييل (Footer)
+        ============================ */
+        .footer {
+            background: #111827;
+            color: #9ca3af;
+            padding-top: 80px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid #1f2937;
+        }
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 2;
+            margin-top: 16px;
+            margin-bottom: 24px;
+        }
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+        .footer-social a {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .footer-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .footer-col h4 {
+            color: white;
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+        .footer-col a {
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+        .footer-col a:hover {
+            color: var(--primary-light);
+            padding-right: 6px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding: 28px 0;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        .footer-bottom span {
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+
+        /* ============================
+           زر العودة للأعلى
+        ============================ */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .scroll-top:hover {
+            transform: translateY(-4px);
+            background: var(--primary-dark);
+        }
+
+        /* ============================
+           التجاوب مع الشاشات
+        ============================ */
+        @media (max-width: 1024px) {
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero-desc { margin: 0 auto 40px; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-visual { margin-top: 40px; }
+            .books-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-card-stack { width: 260px; height: 380px; }
+            .hero-book-card { width: 220px; }
+            .section-title { font-size: 2rem; }
+            .books-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+            .features-grid { grid-template-columns: 1fr; }
+            .cta-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط الإعلان العلوي -->
+    <div class="top-bar">
+        <i class="fas fa-sparkles"></i>
+        قال ﷺ: «إذا مات ابن آدم انقطع عمله إلا من ثلاث: صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له»
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-book-quran"></i></div>
+                <div class="logo-text">نبراس <span>العلم</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#books">المكتبة</a></li>
+                <li><a href="#features">المزايا</a></li>
+                <li><a href="#contribute">ساهم معنا</a></li>
+                <li><a href="#contact">تواصل</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="search-icon-btn" title="بحث"><i class="fas fa-search"></i></button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-cloud-arrow-up"></i> ارفع كتاباً
+                </button>
+                <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i> مشروع وقفي إلكتروني غير ربحي
+                </div>
+                <h1>علمٌ يُنتفع به<br><span class="highlight">صدقةٌ جارية</span> لا تنقطع</h1>
+                <p class="hero-desc">
+                    مكتبة رقمية مجانية تضم أمهات الكتب الإسلامية والعلمية. اقرأ، حمّل، وشارك العلم النافع ليكون لك أجراً لا ينقطع بإذن الله.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#books" class="btn btn-primary btn-lg">
+                        <i class="fas fa-book-open-reader"></i> تصفح المكتبة
+                    </a>
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-play-circle"></i> شاهد الفيديو التعريفي
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">12,400+</div>
+                        <div class="hero-stat-label">كتاب ومجلد</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">85,000+</div>
+                        <div class="hero-stat-label">مستفيد شهرياً</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">140</div>
+                        <div class="hero-stat-label">دولة</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <div class="hero-book-card">
+                        <div class="hero-book-cover" style="background: linear-gradient(135deg, #ecfdf5, #d1fae5);">
+                            <i class="fas fa-quran" style="color:#10b981;"></i>
+                        </div>
+                        <div class="hero-book-info">
+                            <h4>رياض الصالحين</h4>
+                            <p><i class="fas fa-pen-nib" style="color:#c9a84c;"></i> الإمام النووي</p>
+                        </div>
+                    </div>
+                    <div class="hero-book-card">
+                        <div class="hero-book-cover" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
+                            <i class="fas fa-book" style="color:#d97706;"></i>
+                        </div>
+                        <div class="hero-book-info">
+                            <h4>زاد المعاد</h4>
+                            <p><i class="fas fa-pen-nib" style="color:#c9a84c;"></i> ابن القيم</p>
+                        </div>
+                    </div>
+                    <div class="hero-book-card">
+                        <div class="hero-book-cover" style="background: linear-gradient(135deg, #ede9fe, #ddd6fe);">
+                            <i class="fas fa-mosque" style="color:#7c3aed;"></i>
+                        </div>
+                        <div class="hero-book-info">
+                            <h4>الرحيق المختوم</h4>
+                            <p><i class="fas fa-pen-nib" style="color:#c9a84c;"></i> المباركفوري</p>
+                        </div>
+                    </div>
+                    <div class="floating-ornament">✦</div>
+                    <div class="floating-ornament">❋</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المزايا -->
+    <section class="features section-padding" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-gem"></i> لماذا نبراس العلم؟</div>
+                <h2 class="section-title">مكتبة مصممة لتيسير طلب العلم</h2>
+                <p class="section-desc">نسعى لتوفير تجربة قراءة رقمية مميزة تجمع بين الأصالة والتقنية الحديثة</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon" style="background: #ecfdf5; color: #10b981;">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>مكتبة شاملة ومتنوعة</h3>
+                    <p>أكثر من 12,000 كتاب في العقيدة والفقه والتفسير والحديث والسيرة واللغة العربية وعلوم متنوعة.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon" style="background: #fef3c7; color: #d97706;">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>تحميل مجاني بالكامل</h3>
+                    <p>جميع الكتب متاحة للتحميل والقراءة مجاناً بدون تسجيل أو اشتراك. علم مفتوح للجميع.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon" style="background: #ede9fe; color: #7c3aed;">
+                        <i class="fas fa-mobile-screen-button"></i>
+                    </div>
+                    <h3>تصميم متجاوب ومريح</h3>
+                    <p>واجهة سهلة الاستخدام تعمل بسلاسة على جميع الأجهزة: الكمبيوتر، الجوال، والتابلت.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon" style="background: #fce7f3; color: #ec4899;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>بحث ذكي ومتقدم</h3>
+                    <p>محرك بحث متطور يتيح لك البحث بعنوان الكتاب أو اسم المؤلف أو التصنيف أو الكلمات المفتاحية.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon" style="background: #dbeafe; color: #3b82f6;">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>محتوى موثوق ومحقق</h3>
+                    <p>كتب محققة ومراجعة من قبل أهل العلم. نحرص على جودة المحتوى ودقة الطبعات المنشورة.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon" style="background: #ccfbf1; color: #14b8a6;">
+                        <i class="fas fa-share-nodes"></i>
+                    </div>
+                    <h3>مشاركة وصدقة جارية</h3>
+                    <p>شارك الكتب مع أصدقائك وعائلتك بسهولة عبر وسائل التواصل. كل مشاركة صدقة جارية بإذن الله.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بانر الآية -->
+    <section class="verse-banner animate-on-scroll">
+        <div class="container">
+            <div class="verse-text">
+                ﴿ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ ﴾
+            </div>
+            <div class="verse-source">سورة العلق — الآيات ١ إلى ٥</div>
+        </div>
+    </section>
+
+    <!-- قسم الكتب -->
+    <section class="books-section section-padding" id="books">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-book"></i> المكتبة الرقمية</div>
+                <h2 class="section-title">أحدث الإضافات لمكتبتنا</h2>
+                <p class="section-desc">مجموعة منتقاة بعناية من أمهات الكتب والمراجع العلمية الموثوقة</p>
+            </div>
+            <div class="books-filter animate-on-scroll">
+                <button class="filter-btn active">الكل</button>
+                <button class="filter-btn">العقيدة</button>
+                <button class="filter-btn">التفسير</button>
+                <button class="filter-btn">الحديث</button>
+                <button class="filter-btn">الفقه</button>
+                <button class="filter-btn">السيرة</button>
+                <button class="filter-btn">اللغة العربية</button>
+                <button class="filter-btn">التزكية</button>
+            </div>
+            <div class="books-grid">
+                <!-- كتاب 1 -->
+                <div class="book-card animate-on-scroll">
+                    <span class="book-badge">الأكثر تحميلاً</span>
+                    <div class="book-cover" style="background: linear-gradient(135deg, #ecfdf5, #d1fae5);">
+                        <i class="fas fa-quran" style="color: #10b981;"></i>
+                        <div class="book-overlay">
+                            <button class="btn btn-white"><i class="fas fa-eye"></i> معاينة</button>
+                            <button class="btn btn-gold"><i class="fas fa-download"></i> تحميل PDF</button>
+                        </div>
+                    </div>
+                    <div class="book-body">
+                        <span class="book-category" style="background:#ecfdf5; color:#059669;">عقيدة وأحاديث</span>
+                        <h3 class="book-title">رياض الصالحين</h3>
+                        <p class="book-author"><i class="fas fa-pen-nib"></i> الإمام يحيى بن شرف النووي</p>
+                        <div class="book-meta">
+                            <span><i class="fas fa-file-pdf"></i> 2.4 MB</span>
+                            <span class="book-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- كتاب 2 -->
+                <div class="book-card animate-on-scroll">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
+                        <i class="fas fa-heart" style="color: #d97706;"></i>
+                        <div class="book-overlay">
+                            <button class="btn btn-white"><i class="fas fa-eye"></i> معاينة</button>
+                            <button class="btn btn-gold"><i class="fas fa-download"></i> تحميل PDF</button>
+                        </div>
+                    </div>
+                    <div class="book-body">
+                        <span class="book-category" style="background:#fef3c7; color:#b45309;">تزكية النفس</span>
+                        <h3 class="book-title">الداء والدواء (الجواب الكافي)</h3>
+                        <p class="book-author"><i class="fas fa-pen-nib"></i> ابن قيّم الجوزية</p>
+                        <div class="book-meta">
+                            <span><i class="fas fa-file-pdf"></i> 3.1 MB</span>
+                            <span class="book-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- كتاب 3 -->
+                <div class="book-card animate-on-scroll">
+                    <span class="book-badge">جديد</span>
+                    <div class="book-cover" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe);">
+                        <i class="fas fa-mosque" style="color: #3b82f6;"></i>
+                        <div class="book-overlay">
+                            <button class="btn btn-white"><i class="fas fa-eye"></i> معاينة</button>
+                            <button class="btn btn-gold"><i class="fas fa-download"></i> تحميل PDF</button>
+                        </div>
+                    </div>
+                    <div class="book-body">
+                        <span class="book-category" style="background:#dbeafe; color:#1d4ed8;">السيرة النبوية</span>
+                        <h3 class="book-title">الرحيق المختوم</h3>
+                        <p class="book-author"><i class="fas fa-pen-nib"></i> صفي الرحمن المباركفوري</p>
+                        <div class="book-meta">
+                            <span><i class="fas fa-file-pdf"></i> 5.5 MB</span>
+                            <span class="book-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- كتاب 4 -->
+                <div class="book-card animate-on-scroll">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #ede9fe, #ddd6fe);">
+                        <i class="fas fa-kaaba" style="color: #7c3aed;"></i>
+                        <div class="book-overlay">
+                            <button class="btn btn-white"><i class="fas fa-eye"></i> معاينة</button>
+                            <button class="btn btn-gold"><i class="fas fa-download"></i> تحميل PDF</button>
+                        </div>
+                    </div>
+                    <div class="book-body">
+                        <span class="book-category" style="background:#ede9fe; color:#6d28d9;">تفسير القرآن</span>
+                        <h3 class="book-title">تيسير الكريم الرحمن (تفسير السعدي)</h3>
+                        <p class="book-author"><i class="fas fa-pen-nib"></i> عبد الرحمن بن ناصر السعدي</p>
+                        <div class="book-meta">
+                            <span><i class="fas fa-file-pdf"></i> 12.0 MB</span>
+                            <span class="book-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- كتاب 5 -->
+                <div class="book-card animate-on-scroll">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #fce7f3, #fbcfe8);">
+                        <i class="fas fa-feather-pointed" style="color: #ec4899;"></i>
+                        <div class="book-overlay">
+                            <button class="btn btn-white"><i class="fas fa-eye"></i> معاينة</button>
+                            <button class="btn btn-gold"><i class="fas fa-download"></i> تحميل PDF</button>
+                        </div>
+                    </div>
+                    <div class="book-body">
+                        <span class="book-category" style="background:#fce7f3; color:#be185d;">اللغة العربية</span>
+                        <h3 class="book-title">الأجرومية في قواعد النحو</h3>
+                        <p class="book-author"><i class="fas fa-pen-nib"></i> ابن آجرّوم الصنهاجي</p>
+                        <div class="book-meta">
+                            <span><i class="fas fa-file-pdf"></i> 1.2 MB</span>
+                            <span class="book-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- كتاب 6 -->
+                <div class="book-card animate-on-scroll">
+                    <span class="book-badge">مُوصى به</span>
+                    <div class="book-cover" style="background: linear-gradient(135deg, #ccfbf1, #99f6e4);">
+                        <i class="fas fa-scale-balanced" style="color: #14b8a6;"></i>
+                        <div class="book-overlay">
+                            <button class="btn btn-white"><i class="fas fa-eye"></i> معاينة</button>
+                            <button class="btn btn-gold"><i class="fas fa-download"></i> تحميل PDF</button>
+                        </div>
+                    </div>
+                    <div class="book-body">
+                        <span class="book-category" style="background:#ccfbf1; color:#0f766e;">الفقه الإسلامي</span>
+                        <h3 class="book-title">الملخص الفقهي</h3>
+                        <p class="book-author"><i class="fas fa-pen-nib"></i> صالح بن فوزان الفوزان</p>
+                        <div class="book-meta">
+                            <span><i class="fas fa-file-pdf"></i> 8.3 MB</span>
+                            <span class="book-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- كتاب 7 -->
+                <div class="book-card animate-on-scroll">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #fff7ed, #fed7aa);">
+                        <i class="fas fa-sun" style="color: #ea580c;"></i>
+                        <div class="book-overlay">
+                            <button class="btn btn-white"><i class="fas fa-eye"></i> معاينة</button>
+                            <button class="btn btn-gold"><i class="fas fa-download"></i> تحميل PDF</button>
+                        </div>
+                    </div>
+                    <div class="book-body">
+                        <span class="book-category" style="background:#fff7ed; color:#c2410c;">العقيدة</span>
+                        <h3 class="book-title">كتاب التوحيد</h3>
+                        <p class="book-author"><i class="fas fa-pen-nib"></i> محمد بن عبد الوهاب</p>
+                        <div class="book-meta">
+                            <span><i class="fas fa-file-pdf"></i> 1.8 MB</span>
+                            <span class="book-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- كتاب 8 -->
+                <div class="book-card animate-on-scroll">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #f0fdf4, #bbf7d0);">
+                        <i class="fas fa-scroll" style="color: #16a34a;"></i>
+                        <div class="book-overlay">
+                            <button class="btn btn-white"><i class="fas fa-eye"></i> معاينة</button>
+                            <button class="btn btn-gold"><i class="fas fa-download"></i> تحميل PDF</button>
+                        </div>
+                    </div>
+                    <div class="book-body">
+                        <span class="book-category" style="background:#f0fdf4; color:#15803d;">الحديث الشريف</span>
+                        <h3 class="book-title">بلوغ المرام من أدلة الأحكام</h3>
+                        <p class="book-author"><i class="fas fa-pen-nib"></i> ابن حجر العسقلاني</p>
+                        <div class="book-meta">
+                            <span><i class="fas fa-file-pdf"></i> 4.7 MB</span>
+                            <span class="book-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top: 48px;" class="animate-on-scroll">
+                <button class="btn btn-outline" style="padding: 14px 40px;">
+                    عرض جميع الكتب <i class="fas fa-arrow-left" style="margin-right:8px;"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section class="stats-section section-padding">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-chart-line"></i> إحصائيات المشروع</div>
+                <h2 class="section-title">أرقام نفخر بها بفضل الله</h2>
+                <p class="section-desc">حصاد سنوات من العمل المتواصل في نشر العلم النافع</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon" style="background:#ecfdf5; color:#10b981;"><i class="fas fa-books"></i></div>
+                    <div class="stat-number" id="stat1">12,400</div>
+                    <div class="stat-label">كتاب ومجلد متاح</div>
+                </div>
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon" style="background:#dbeafe; color:#3b82f6;"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" id="stat2">85,000</div>
+                    <div class="stat-label">مستفيد شهرياً</div>
+                </div>
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon" style="background:#fef3c7; color:#d97706;"><i class="fas fa-cloud-arrow-down"></i></div>
+                    <div class="stat-number" id="stat3">2.4M</div>
+                    <div class="stat-label">عملية تحميل إجمالية</div>
+                </div>
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon" style="background:#ede9fe; color:#7c3aed;"><i class="fas fa-earth-americas"></i></div>
+                    <div class="stat-number" id="stat4">142</div>
+                    <div class="stat-label">دولة حول العالم</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم كيف تساهم -->
+    <section class="cta-section section-padding" id="contribute">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag"><i class="fas fa-hands-holding-heart"></i> ساهم معنا</div>
+                <h2 class="section-title">كيف تساهم في هذا المشروع؟</h2>
+                <p class="section-desc">ثلاث خطوات بسيطة لتكون شريكاً في الأجر بإذن الله تعالى</p>
+            </div>
+            <div class="cta-grid">
+                <div class="cta-card animate-on-scroll">
+                    <div class="cta-step">١</div>
+                    <h3>ارفع كتاباً مفيداً</h3>
+                    <p>شاركنا بكتاب لديك بصيغة PDF أو ePub. كل كتاب تضيفه يصبح صدقة جارية لك ما دام يُقرأ ويُنتفع به.</p>
+                </div>
+                <div class="cta-card animate-on-scroll">
+                    <div class="cta-step">٢</div>
+                    <h3>انشر وشارك الرابط</h3>
+                    <p>شارك رابط المكتبة مع أسرتك وأصدقائك ومتابعيك عبر مواقع التواصل الاجتماعي. الدال على الخير كفاعله.</p>
+                </div>
+                <div class="cta-card animate-on-scroll">
+                    <div class="cta-step">٣</div>
+                    <h3>ادعم بدعائك ونشرك</h3>
+                    <p>لا تنسَ القائمين على هذا المشروع من صالح دعائك. واجعل نيتك خالصة لله في كل ما تقدمه وتنشره.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم النشرة البريدية -->
+    <section class="newsletter" id="contact">
+        <h2>اشترك في نشرتنا البريدية</h2>
+        <p>احصل على إشعار فوري بالكتب الجديدة والمحتوى الحصري مباشرة في بريدك الإلكتروني.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('شكراً لاشتراكك! جزاك الله خيراً.');">
+            <input type="email" placeholder="أدخل بريدك الإلكتروني..." required>
+            <button type="submit" class="btn btn-gold">
+                <i class="fas fa-paper-plane"></i> اشترك الآن
+            </button>
+        </form>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon"><i class="fas fa-book-quran"></i></div>
+                        <div class="logo-text" style="color:white;">نبراس <span>العلم</span></div>
+                    </div>
+                    <p>مشروع وقفي إلكتروني غير ربحي يهدف إلى نشر العلم النافع وتيسير الوصول للكتب الإسلامية والعلمية لكل مسلم في أي مكان بالعالم.</p>
+                    <div class="footer-social">
+                        <a href="#" title="تويتر"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="انستقرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="تيليجرام"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" title="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#books">المكتبة الرقمية</a></li>
+                        <li><a href="#features">المزايا</a></li>
+                        <li><a href="#contribute">ساهم معنا</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>التصنيفات</h4>
+                    <ul>
+                        <li><a href="#">العقيدة والتوحيد</a></li>
+                        <li><a href="#">التفسير وعلوم القرآن</a></li>
+                        <li><a href="#">الحديث والسنة</a></li>
+                        <li><a href="#">الفقه وأصوله</a></li>
+                        <li><a href="#">السيرة والتاريخ</a></li>
+                        <li><a href="#">اللغة العربية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>الدعم والمساعدة</h4>
+                    <ul>
+                        <li><a href="#">تواصل معنا</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">الإبلاغ عن مشكلة</a></li>
+                        <li><a href="#">طلب إضافة كتاب</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>نسأل الله أن يجعل هذا العمل خالصاً لوجهه الكريم وأن ينفع به المسلمين.</p>
+                <p style="margin-top:8px;">تم تصميمه وبرمجته بواسطة <span>Antigravity</span> ✨ — جميع الحقوق محفوظة © 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- السكربتات -->
+    <script>
+        // ===== تأثير الـ Navbar عند التمرير =====
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // ===== أنيميشن عند التمرير (Intersection Observer) =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // ===== تأثير الفلاتر =====
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // ===== القائمة الجانبية للموبايل =====
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.querySelector('.nav-links');
+        mobileToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '80px';
+            navLinks.style.right = '0';
+            navLinks.style.left = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.padding = '20px';
+            navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            navLinks.style.gap = '16px';
+            navLinks.style.zIndex = '100';
+        });
+    </script>
+</body>
+</html>
